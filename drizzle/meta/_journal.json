@@ -22,6 +22,13 @@
       "when": 1796205250219,
       "tag": "0002_customer_consent_cache",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796205964059,
+      "tag": "0003_domain_events",
+      "breakpoints": true
     }
   ]
 }

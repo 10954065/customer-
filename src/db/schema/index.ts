@@ -6,3 +6,4 @@ export * from "./activity";
 export * from "./automation";
 export * from "./messaging";
 export * from "./feedback-ai";
+export * from "./events";
