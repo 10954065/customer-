@@ -72,6 +72,12 @@ export const customers = pgTable(
     /** Average days between purchases (null with < 2 purchases). */
     purchaseFrequencyDays: numeric("purchase_frequency_days", { precision: 10, scale: 2 }),
     loyaltyPoints: integer("loyalty_points").notNull().default(0),
+    /**
+     * Cached latest marketing-consent status per channel. The append-only
+     * consent_records ledger is authoritative; src/server/consent keeps these in sync.
+     */
+    smsMarketingConsent: text("sms_marketing_consent").notNull().default("unknown"),
+    emailMarketingConsent: text("email_marketing_consent").notNull().default("unknown"),
     mergedIntoId: uuid("merged_into_id"),
     createdByUserId: text("created_by_user_id"),
     createdAt: createdAt(),

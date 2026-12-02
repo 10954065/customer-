@@ -1,0 +1,2 @@
+ALTER TABLE "customers" ADD COLUMN "sms_marketing_consent" text DEFAULT 'unknown' NOT NULL;--> statement-breakpoint
+ALTER TABLE "customers" ADD COLUMN "email_marketing_consent" text DEFAULT 'unknown' NOT NULL;
