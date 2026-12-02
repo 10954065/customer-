@@ -35,7 +35,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: "Engage",
     items: [
       { href: "/automations", label: "Automation", icon: "automation", permission: "automations.read" },
-      { href: "/occasions", label: "Birthdays & Occasions", icon: "occasions", permission: "customers.read" },
+      { href: "/occasions", label: "Birthdays & Occasions", icon: "occasions", permission: "customers.read_all" },
       { href: "/campaigns", label: "Campaigns", icon: "campaigns", permission: "campaigns.read" },
       { href: "/messages", label: "Communication Centre", icon: "messages", permission: "messages.read" },
       { href: "/appointments", label: "Appointments", icon: "appointments", permission: "appointments.read" },

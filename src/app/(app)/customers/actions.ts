@@ -136,3 +136,37 @@ export async function mergeCustomersAction(primaryId: string, secondaryId: strin
     return undefined;
   }, "Customers merged.");
 }
+
+export async function searchCustomersAction(q: string): Promise<ActionResult<{ id: string; fullName: string; phone: string | null }[]>> {
+  return runAction("customers.search", async () => {
+    const ctx = await authorize("customers.read");
+    const term = z.string().trim().max(100).parse(q);
+    const { listCustomers } = await import("@/server/customers/query");
+    const { canSeeAllCustomers } = await import("@/server/tenancy/context");
+    const res = await tenantTx(ctx, (tx) =>
+      listCustomers(tx, { q: term, pageSize: 10, sort: "name", restrictToUserId: canSeeAllCustomers(ctx) ? undefined : ctx.user.id }),
+    );
+    return res.rows.map((r) => ({ id: r.id, fullName: r.fullName, phone: r.phone }));
+  });
+}
+
+export async function addImportantDateAction(input: {
+  customerId: string;
+  kind: string;
+  label?: string | null;
+  month: number;
+  day: number;
+  year?: number | null;
+}): Promise<ActionResult> {
+  return runAction("customers.importantDate", async () => {
+    const ctx = await authorize("customers.write");
+    const { addImportantDate, importantDateSchema } = await import("@/server/occasions/service");
+    const data = importantDateSchema.parse(input);
+    await tenantTx(ctx, async (tx) => {
+      await assertCustomerVisible(tx, ctx, data.customerId);
+      await addImportantDate(tx, ctx.tenantId, data);
+    });
+    revalidatePath(`/customers/${data.customerId}`);
+    return undefined;
+  }, "Date added.");
+}
